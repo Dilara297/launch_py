@@ -1,3 +1,5 @@
+import os
+from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.substitutions import LaunchConfiguration
@@ -6,6 +8,12 @@ from launch_ros.parameter_descriptions import ParameterValue
 
 
 def generate_launch_description():
+    params_file = os.path.join(
+        get_package_share_directory('launch_py'),
+        'config',
+        'iki_kaplumbaga.yaml'
+    )
+
     hiz1_arg = DeclareLaunchArgument(
         'hiz1',
         default_value='1.0',
@@ -31,10 +39,7 @@ def generate_launch_description():
         executable='daire_param',
         namespace='kt1',
         name='hareket',
-        parameters=[{
-            'linear_x': hiz1,
-            'angular_z': 1.0
-        }]
+        parameters=[params_file, {'linear_x': hiz1}]
     )
 
     sim2 = Node(
@@ -48,10 +53,7 @@ def generate_launch_description():
         executable='daire_param',
         namespace='kt2',
         name='hareket',
-        parameters=[{
-            'linear_x': hiz2,
-            'angular_z': -1.5
-        }]
+        parameters=[params_file, {'linear_x': hiz2}]
     )
 
     return LaunchDescription([
